@@ -1,0 +1,5 @@
+Input SHA-256: 6d05c7a8b7e3cdd03331666c67118d2b27bf1547928c04d6e2dc7d9daa6e53fe
+Input range used: 2004-01-02 to 2024-12-31
+Selected training window: 150 trading sessions
+Held-out period: 2020-01-02 close to 2024-12-31 close
+Base cost: 5 bps per unit of turnover

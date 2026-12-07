@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quant Workbench</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#order-book"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Quant Workbench</a>
+    <nav aria-label="Projects">
+      <a href="#order-book" data-route="order-book">Order book</a>
+      <a href="#backtest" data-route="backtest">ETF backtest</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="order-book" class="screen">
+    <div class="intro">
+      <div>
+        <h1>Limit order book</h1>
+        <p>Submit orders into a simulated market and see how the C++ matching engine fills them.</p>
+      </div>
+      <div class="actions"><button id="book-reset" class="subtle">Clear book</button><button id="book-demo" class="secondary">Load sample</button></div>
+    </div>
+    <div class="stats">
+      <div><span>Best bid</span><strong class="bid" id="best-bid">–</strong></div>
+      <div><span>Best ask</span><strong class="ask" id="best-ask">–</strong></div>
+      <div><span>Spread</span><strong id="spread">–</strong></div>
+      <div><span>Resting orders</span><strong id="live">–</strong></div>
+    </div>
+    <div class="book-grid">
+      <article class="panel">
+        <div class="panel-head"><h2>Market depth</h2><span>Price in ticks</span></div>
+        <div class="depth">
+          <div><h3 class="bid">Bids</h3><table><thead><tr><th>Price</th><th>Size</th></tr></thead><tbody id="bids"></tbody></table></div>
+          <div><h3 class="ask">Asks</h3><table><thead><tr><th>Price</th><th>Size</th></tr></thead><tbody id="asks"></tbody></table></div>
+        </div>
+      </article>
+      <article class="panel order">
+        <div class="panel-head"><h2>Order entry</h2></div>
+        <form id="order-form">
+          <fieldset><legend>Side</legend><div class="segmented"><label><input type="radio" name="side" value="B" checked><span>Buy</span></label><label><input type="radio" name="side" value="S"><span>Sell</span></label></div></fieldset>
+          <div class="form-row"><label>Price (ticks)<input name="price" type="number" min="1" max="9999999999" value="101" required></label><label>Quantity<input name="quantity" type="number" min="1" max="9999999999" value="4" required></label></div>
+          <button class="primary" type="submit">Submit limit order</button>
+        </form>
+        <form id="cancel-form"><label>Order ID to cancel<input name="orderId" type="number" min="1" max="999999999999999" placeholder="e.g. 2" required></label><button class="secondary" type="submit">Cancel order</button></form>
+        <p class="feedback" id="book-feedback" role="status"></p>
+      </article>
+      <article class="panel tape">
+        <div class="panel-head"><h2>Trade tape</h2><span id="trade-count"></span></div>
+        <div class="table-scroll"><table><thead><tr><th>Maker ID</th><th>Taker ID</th><th>Price</th><th>Quantity</th></tr></thead><tbody id="trades"></tbody></table></div>
+      </article>
+      <article class="panel commands">
+        <details><summary>Replay input</summary>
+          <label class="sr-only" for="commands">One ADD or CANCEL command per line</label>
+          <textarea id="commands" spellcheck="false" rows="7"></textarea>
+          <button id="run-replay" class="secondary">Run replay</button>
+        </details>
+      </article>
+    </div>
+  </section>
+  <section id="backtest" class="screen" hidden>
+    <div class="intro">
+      <div><h1>SPY trend backtest</h1><p>Compare a moving-average strategy with buy-and-hold on historical SPY adjusted closes.</p></div>
+    </div>
+    <div class="panel research-settings">
+      <form id="study-form">
+        <label>Holdout starts<input name="split" type="date" value="2020-01-01" min="2006-01-01" max="2024-12-30" required></label>
+        <label>Data through<input name="end" type="date" value="2024-12-31" min="2006-01-02" max="2024-12-31" required></label>
+        <label>Cost (bps per trade)<input name="cost" type="number" value="5" min="0" max="100" step="0.1" required></label>
+        <button class="primary" type="submit">Run backtest</button>
+      </form>
+      <p class="feedback" id="study-feedback" role="status"></p>
+    </div>
+    <div id="study-results" hidden>
+      <article class="panel equity">
+        <div class="panel-head"><h2>Growth of $1</h2><span id="holdout-period"></span></div>
+        <div class="legend"><span class="bid" id="trend-label">Trend rule</span><span class="benchmark-color">Buy and hold</span></div>
+        <div class="plot"><canvas id="curve" aria-label="Holdout equity curves for the trend rule and buy-and-hold" role="img"></canvas><div id="chart-tooltip" hidden></div></div>
+      </article>
+      <article class="panel research-table">
+        <div class="panel-head"><h2>Holdout results</h2><span id="study-cost"></span></div>
+        <div class="table-scroll"><table><thead><tr><th>Metric</th><th>Trend rule</th><th>Buy and hold</th></tr></thead><tbody id="study-metrics"></tbody></table></div>
+      </article>
+    </div>
+  </section>
+</main>
+</body>
+</html>

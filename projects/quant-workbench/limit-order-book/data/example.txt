@@ -1,0 +1,7 @@
+# ADD id B|S price_in_ticks quantity
+ADD 1 S 101 5
+ADD 2 S 101 4
+ADD 3 B 101 7
+ADD 4 B 99 3
+CANCEL 4
+CANCEL 99
