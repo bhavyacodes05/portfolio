@@ -1,0 +1,1 @@
+{"name":"devdock","version":"1.0.0","private":true,"type":"module","description":"A full-stack developer workflow workspace","engines":{"node":">=24"},"scripts":{"start":"node server.js","dev":"node --watch server.js","test":"node --test test/*.test.js"}}

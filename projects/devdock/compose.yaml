@@ -1,0 +1,10 @@
+services:
+  devdock:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - devdock-data:/app/data
+    restart: unless-stopped
+volumes:
+  devdock-data:
